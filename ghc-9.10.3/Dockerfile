@@ -15,11 +15,8 @@ ENV GHC_VERSION="9.10.3"
 
 ENV PATH="/root/.cabal/bin:/root/.ghcup/bin:$PATH"
 
-# There aren't official builds of ghcup that are built against musl for aarch64.
-# So the following two steps do the install manually on that platform.
-# They manually do the same steps that ghcup would.
-# ghcup should have support for this soon: https://github.com/haskell/ghcup-hs/issues/1012#issuecomment-2294829976
-# When that happens, you should be able to remove the 'else' branches and have the install work for all platforms.
+# ghcup's aarch64-linux binary is statically linked, so the standard bootstrap
+# works on every platform we build for -- no per-arch special casing needed.
 RUN <<EOF
   export BOOTSTRAP_HASKELL_NONINTERACTIVE=1
   export BOOTSTRAP_HASKELL_MINIMAL=1
