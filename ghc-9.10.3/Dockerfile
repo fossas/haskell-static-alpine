@@ -18,6 +18,7 @@ ENV PATH="/root/.cabal/bin:/root/.ghcup/bin:$PATH"
 # ghcup's aarch64-linux binary is statically linked, so the standard bootstrap
 # works on every platform we build for -- no per-arch special casing needed.
 RUN <<EOF
+  set -e
   export BOOTSTRAP_HASKELL_NONINTERACTIVE=1
   export BOOTSTRAP_HASKELL_MINIMAL=1
   curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
